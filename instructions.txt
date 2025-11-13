@@ -1,0 +1,137 @@
+npm init -y
+install prettier code formatter from extentions
+add following in packages.json: 
+"scripts": {
+    "format": "prettier --write \"src/**/*.{js,jsx,css,html}\""
+},
+edit settings.json  to permit a prettier to save automatically:
+{
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "[html]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[javascript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[css]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "prettier.requireConfig": true,
+    "notebook.formatOnSave.enabled": true
+}
+
+
+install git 
+
+it est installé mais absent du PATH. Ajout de Git au PATH de la session PowerShell, puis exécution de git init :
+pqr cursor tu peu l installet et l initialiser
+git init
+
+
+npm install -D eslint@9.9.1 eslint-config-prettier@9.1.0 globals@15.9.0
+creqte eslint.config.mjs:
+ 
+
+add "lint": "eslint", to scripts section in package.json
+
+npm run lint
+
+npm run lint -- --fix
+
+
+npm install -D vite@5.4.2 @vitejs/plugin-react@4.3.1
+create vite.config.js:
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+})
+
+npm install react@18.3.1 react-dom@18.3.1
+
+
+add this to scripts:
+// inside scripts
+"dev": "vite",
+"build": "vite build",
+"preview": "vite preview"
+
+
+also modify 
+ "type": "commonjs" to
+  "type": "module",  in package.json  Vite has deprecated support for Common.js and now requires you to use ESM style modules.
+
+
+fix eslint :
+npm i -D eslint-plugin-react@7.37.1
+
+modify eslintconfig.mjs:
+import js from "@eslint/js";
+import globals from "globals";
+import prettier from "eslint-config-prettier";
+import reactPlugin from "eslint-plugin-react";
+
+/** @type {import('eslint').Linter.Config[]} */
+export default [
+  js.configs.recommended,
+  {
+    ...reactPlugin.configs.flat.recommended,
+    settings: {
+      react: {
+        version: "detect",
+      },
+    },
+  },
+  reactPlugin.configs.flat["jsx-runtime"],
+  {
+    files: ["**/*.js", "**/*.jsx"],
+    languageOptions: {
+      globals: { ...globals.browser, ...globals.node },
+      parserOptions: {
+        ecmaFeatures: {
+          jsx: true,
+        },
+      },
+    },
+    rules: {
+      "react/no-unescaped-entities": "off",
+      "react/prop-types": "off",
+    },
+  },
+  prettier,
+];
+
+
+
+By default, Vite will look for the index.html file in the root directory and treat it as the head of a source graph. It'll crawl all your HTML, CSS, and JavaScript you link to from there and create your project for you. We don't have to do any more configuration than that. Vite will take care of the rest.
+
+
+please rename current directory as "frontend" and make it as sub directory to a new created one named pizza directory named pizza. inside pizza directory create new directory called API.
+
+
+inside api:
+npm install
+
+
+inside frontend. update vite.config.js:
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+
+// https://vitejs.dev/config/
+export default defineConfig({
+  server: {
+    proxy: {
+      "/api": {
+        target: "http://localhost:3000",
+        changeOrigin: true,
+      },
+      "/public": {
+        target: "http://localhost:3000",
+        changeOrigin: true,
+      },
+    },
+  },
+  plugins: [react()],
+});
