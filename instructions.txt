@@ -135,3 +135,21 @@ export default defineConfig({
   },
   plugins: [react()],
 });
+
+
+
+
+
+cd C:\pizza
+$env:Path += ";C:\Program Files\Git\bin"
+git config --global user.name "lehbib"
+git config --global user.email "devexpress2013@gmail.com"
+
+
+
+create repo sur github
+
+
+git remote add origin https://github.com/lehbib2013/pizza-project.git
+git branch -M main
+git push -u origin main
